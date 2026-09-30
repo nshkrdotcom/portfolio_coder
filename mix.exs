@@ -64,26 +64,26 @@ defmodule PortfolioCoder.MixProject do
       {:portfolio_core, path: "../portfolio_core", override: true},
 
       # Code Parsing
-      {:sourceror, "~> 1.0"},
+      {:sourceror, "~> 1.12.3"},
 
       # File utilities
-      {:file_system, "~> 1.0"},
+      {:file_system, "~> 1.1.1"},
 
       # JSON
-      {:jason, "~> 1.4"},
+      {:jason, "~> 1.4.5"},
 
       # YAML
-      {:yaml_elixir, "~> 2.9"},
+      {:yaml_elixir, "~> 2.12.2"},
 
       # Telemetry
-      {:telemetry, "~> 1.2"},
+      {:telemetry, "~> 1.4.2"},
 
       # Development
-      {:ex_doc, "~> 0.40", only: :dev, runtime: false},
-      {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
-      {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
-      {:mox, "~> 1.1", only: :test},
-      {:excoveralls, "~> 0.18", only: :test}
+      {:ex_doc, "~> 0.40.4", only: :dev, runtime: false},
+      {:credo, "~> 1.7.19", only: [:dev, :test], runtime: false},
+      {:dialyxir, "~> 1.4.8", only: [:dev, :test], runtime: false},
+      {:mox, "~> 1.3.2", only: :test},
+      {:excoveralls, "~> 0.18.5", only: :test}
     ]
   end
 

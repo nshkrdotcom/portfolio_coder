@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Lock refresh is blocked by the excluded Portfolio Index requirement on GeminiEx 0.9.1 and Telemetry 1.3.x.
+
+- Update dependency pins to current published releases and refresh resolved project lockfiles; use the 2026-09-29 CLI SDK release train.
+
 ## [0.4.0] - 2026-01-06
 
 ### Added
