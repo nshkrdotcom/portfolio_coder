@@ -12,22 +12,22 @@ This prompt is designed for iterative execution. Each session continues where th
 
 ```
 REQUIRED READING (in order):
-1. /home/home/p/g/n/portfolio_coder/DESIGN.md          # Full feature design
-2. /home/home/p/g/n/portfolio_coder/CLAUDE.md          # Current implementation status
-3. /home/home/p/g/n/portfolio_coder/CHANGELOG.md       # Recent changes
-4. /home/home/p/g/n/portfolio_coder/mix.exs            # Dependencies & version
+1. ../portfolio_coder/DESIGN.md          # Full feature design
+2. ../portfolio_coder/CLAUDE.md          # Current implementation status
+3. ../portfolio_coder/CHANGELOG.md       # Recent changes
+4. ../portfolio_coder/mix.exs            # Dependencies & version
 
-5. /home/home/p/g/n/portfolio_core/CLAUDE.md           # Core status (if exists)
-6. /home/home/p/g/n/portfolio_core/mix.exs             # Core deps
-7. /home/home/p/g/n/portfolio_core/lib/portfolio_core.ex
+5. ../portfolio_core/CLAUDE.md           # Core status (if exists)
+6. ../portfolio_core/mix.exs             # Core deps
+7. ../portfolio_core/lib/portfolio_core.ex
 
-8. /home/home/p/g/n/portfolio_index/CLAUDE.md          # Index status (if exists)
-9. /home/home/p/g/n/portfolio_index/mix.exs            # Index deps
-10. /home/home/p/g/n/portfolio_index/lib/portfolio_index.ex
+8. ../portfolio_index/CLAUDE.md          # Index status (if exists)
+9. ../portfolio_index/mix.exs            # Index deps
+10. ../portfolio_index/lib/portfolio_index.ex
 
-11. /home/home/p/g/n/portfolio_manager/CLAUDE.md       # Manager status (if exists)
-12. /home/home/p/g/n/portfolio_manager/mix.exs         # Manager deps
-13. /home/home/p/g/n/portfolio_manager/lib/portfolio_manager.ex
+11. ../portfolio_manager/CLAUDE.md       # Manager status (if exists)
+12. ../portfolio_manager/mix.exs         # Manager deps
+13. ../portfolio_manager/lib/portfolio_manager.ex
 ```
 
 ### 0.2 Assess Current Status
@@ -36,37 +36,37 @@ Run these commands to assess the current state of all four repos:
 
 ```bash
 # Portfolio Coder
-cd /home/home/p/g/n/portfolio_coder && mix deps.get && mix compile --warnings-as-errors 2>&1 | head -50
-cd /home/home/p/g/n/portfolio_coder && mix test --trace 2>&1 | tail -20
-cd /home/home/p/g/n/portfolio_coder && mix dialyzer 2>&1 | tail -20
+cd ../portfolio_coder && mix deps.get && mix compile --warnings-as-errors 2>&1 | head -50
+cd ../portfolio_coder && mix test --trace 2>&1 | tail -20
+cd ../portfolio_coder && mix dialyzer 2>&1 | tail -20
 
 # Portfolio Core
-cd /home/home/p/g/n/portfolio_core && mix deps.get && mix compile --warnings-as-errors 2>&1 | head -50
-cd /home/home/p/g/n/portfolio_core && mix test --trace 2>&1 | tail -20
+cd ../portfolio_core && mix deps.get && mix compile --warnings-as-errors 2>&1 | head -50
+cd ../portfolio_core && mix test --trace 2>&1 | tail -20
 
 # Portfolio Index
-cd /home/home/p/g/n/portfolio_index && mix deps.get && mix compile --warnings-as-errors 2>&1 | head -50
-cd /home/home/p/g/n/portfolio_index && mix test --trace 2>&1 | tail -20
+cd ../portfolio_index && mix deps.get && mix compile --warnings-as-errors 2>&1 | head -50
+cd ../portfolio_index && mix test --trace 2>&1 | tail -20
 
 # Portfolio Manager
-cd /home/home/p/g/n/portfolio_manager && mix deps.get && mix compile --warnings-as-errors 2>&1 | head -50
-cd /home/home/p/g/n/portfolio_manager && mix test --trace 2>&1 | tail -20
+cd ../portfolio_manager && mix deps.get && mix compile --warnings-as-errors 2>&1 | head -50
+cd ../portfolio_manager && mix test --trace 2>&1 | tail -20
 ```
 
 ### 0.3 Check Example Status
 
 ```bash
 # List existing examples
-ls -la /home/home/p/g/n/portfolio_coder/examples/
+ls -la ../portfolio_coder/examples/
 
 # Try running each example (note which work/fail)
-cd /home/home/p/g/n/portfolio_coder
+cd ../portfolio_coder
 for f in examples/*.exs; do echo "=== $f ==="; mix run "$f" 2>&1 | head -20; done
 ```
 
 ### 0.4 Update CLAUDE.md (Pre-Implementation)
 
-After reading and assessment, update `/home/home/p/g/n/portfolio_coder/CLAUDE.md` with:
+After reading and assessment, update `../portfolio_coder/CLAUDE.md` with:
 
 ```markdown
 # Portfolio Coder - Claude Implementation Status
@@ -365,22 +365,22 @@ Before marking a session complete, verify:
 
 ```bash
 # All repos compile without warnings
-cd /home/home/p/g/n/portfolio_core && mix compile --warnings-as-errors
-cd /home/home/p/g/n/portfolio_index && mix compile --warnings-as-errors
-cd /home/home/p/g/n/portfolio_manager && mix compile --warnings-as-errors
-cd /home/home/p/g/n/portfolio_coder && mix compile --warnings-as-errors
+cd ../portfolio_core && mix compile --warnings-as-errors
+cd ../portfolio_index && mix compile --warnings-as-errors
+cd ../portfolio_manager && mix compile --warnings-as-errors
+cd ../portfolio_coder && mix compile --warnings-as-errors
 
 # All tests pass
-cd /home/home/p/g/n/portfolio_core && mix test
-cd /home/home/p/g/n/portfolio_index && mix test
-cd /home/home/p/g/n/portfolio_manager && mix test
-cd /home/home/p/g/n/portfolio_coder && mix test
+cd ../portfolio_core && mix test
+cd ../portfolio_index && mix test
+cd ../portfolio_manager && mix test
+cd ../portfolio_coder && mix test
 
 # Dialyzer passes (at minimum on portfolio_coder)
-cd /home/home/p/g/n/portfolio_coder && mix dialyzer
+cd ../portfolio_coder && mix dialyzer
 
 # All implemented examples run
-cd /home/home/p/g/n/portfolio_coder
+cd ../portfolio_coder
 for f in examples/*_demo.exs; do
   echo "Running $f..."
   mix run "$f" || echo "FAILED: $f"
@@ -404,10 +404,10 @@ When changes are ready:
 
 ```bash
 # Stage all changes across repos
-cd /home/home/p/g/n/portfolio_coder && git add -A
-cd /home/home/p/g/n/portfolio_core && git add -A
-cd /home/home/p/g/n/portfolio_index && git add -A
-cd /home/home/p/g/n/portfolio_manager && git add -A
+cd ../portfolio_coder && git add -A
+cd ../portfolio_core && git add -A
+cd ../portfolio_index && git add -A
+cd ../portfolio_manager && git add -A
 
 # Commit with descriptive message
 # Format: "feat(component): description"
