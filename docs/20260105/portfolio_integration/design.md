@@ -110,7 +110,7 @@ defaults:
 repos:
   - id: flowstone
     name: FlowStone
-    path: /home/user/p/g/n/flowstone
+    path: ~/projects/flowstone
     language: elixir
     type: library
     status: active

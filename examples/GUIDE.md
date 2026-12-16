@@ -83,9 +83,9 @@ version: 1.0
 
 **Access via Config module:**
 ```elixir
-Config.scan_directories()     # => ["/home/user/p/g/n", "/home/user/p/g/North-Shore-AI"]
+Config.scan_directories()     # => ["~/projects", "~/projects/team"]
 Config.exclude_patterns()     # => ["**/node_modules/**", ...]
-Config.portfolio_path()       # => "/home/user/p/g/n/portfolio"
+Config.portfolio_path()       # => "~/portfolio"
 ```
 
 #### registry.yml
@@ -93,7 +93,7 @@ Config.portfolio_path()       # => "/home/user/p/g/n/portfolio"
 repos:
   - id: flowstone
     name: FlowStone
-    path: /home/user/p/g/n/flowstone
+    path: ~/projects/flowstone
     language: elixir
     type: library
     status: active
@@ -419,8 +419,8 @@ Portfolio Repository Scanner
 ==================================================
 
 Scanning 2 directories:
-  - /home/user/p/g/n (exists)
-  - /home/user/p/g/North-Shore-AI (exists)
+  - ~/projects (exists)
+  - ~/projects/team (exists)
 
 Found 207 repositories:
   New (not tracked):    207
@@ -436,7 +436,7 @@ New repositories (not yet tracked):
 
   flowstone
     Language: elixir, Type: library
-    Path: /home/user/p/g/n/flowstone
+    Path: ~/projects/flowstone
     Remote: git@github.com:user/flowstone.git
 ```
 
@@ -518,7 +518,7 @@ repos |> Enum.group_by(& &1.status)
 Portfolio Status Report
 ==================================================
 
-Portfolio Path: /home/user/p/g/n/portfolio
+Portfolio Path: ~/portfolio
 Config exists:  Yes
 
 Portfolio Name: My Projects
@@ -672,18 +672,18 @@ STALE REPOSITORIES (3)
 ----------------------------------------
 
   old_experiments
-    Path: /home/user/p/g/n/old_experiments
+    Path: ~/projects/old_experiments
     Type: application, Language: python
 
   legacy_lib
-    Path: /home/user/p/g/n/legacy_lib
+    Path: ~/projects/legacy_lib
     Type: library, Language: elixir
 
 BLOCKED REPOSITORIES (1)
 ----------------------------------------
 
   stuck_project
-    Path: /home/user/p/g/n/stuck_project
+    Path: ~/projects/stuck_project
 
 Summary:
   Stale:   3
