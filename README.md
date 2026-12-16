@@ -35,7 +35,7 @@ Manage all your projects from a centralized portfolio repository:
 
 ```bash
 # Scan multiple directories for repositories
-mix portfolio.scan ~/p/g/n ~/p/g/North-Shore-AI
+mix portfolio.scan ~/projects ~/projects/team
 
 # List all tracked repos
 mix portfolio.list --status=active --language=elixir
@@ -73,7 +73,7 @@ end
 
 ```bash
 # Initialize or configure portfolio location
-export PORTFOLIO_DIR=~/p/g/n/portfolio
+export PORTFOLIO_DIR=~/portfolio
 
 # Scan for repos
 mix portfolio.scan
@@ -126,7 +126,7 @@ See the HexDocs guides for detailed usage:
 Portfolio Coder uses a centralized repository to store project context:
 
 ```
-~/p/g/n/portfolio/
+~/portfolio/
 ├── config.yml              # Configuration (scan dirs, settings)
 ├── registry.yml            # Master list of tracked repos
 ├── relationships.yml       # Inter-repo relationships
@@ -145,8 +145,8 @@ version: "1.0"
 
 scan:
   directories:
-    - ~/p/g/n
-    - ~/p/g/North-Shore-AI
+    - ~/projects
+    - ~/projects/team
   exclude_patterns:
     - "**/node_modules/**"
     - "**/deps/**"

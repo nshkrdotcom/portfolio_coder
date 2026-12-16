@@ -15,7 +15,7 @@ defmodule Mix.Tasks.Portfolio.Scan do
   ## Examples
 
       mix portfolio.scan
-      mix portfolio.scan ~/p/g/n ~/p/g/North-Shore-AI
+      mix portfolio.scan ~/projects ~/projects/team
       mix portfolio.scan --add
       mix portfolio.scan --dry-run
 

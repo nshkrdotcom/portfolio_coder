@@ -36,7 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Multi-Directory Scanning** - Support for multiple base directories
   - Configure in `config.yml` under `scan.directories`
-  - Default: `~/p/g/n` and `~/p/g/North-Shore-AI`
+  - Default: `~/projects` and `~/projects/team`
   - Automatic language and type detection
   - Git remote extraction
 

@@ -16,7 +16,7 @@ defmodule Mix.Tasks.Portfolio.Add do
   ## Examples
 
       mix portfolio.add .
-      mix portfolio.add ~/p/g/n/my-project
+      mix portfolio.add ~/projects/my-project
       mix portfolio.add . --type=library --id=my-lib
 
   """

@@ -14,7 +14,7 @@ defmodule PortfolioCoder.Portfolio.Context do
       %{
         "id" => "flowstone",
         "name" => "FlowStone",
-        "path" => "~/p/g/n/flowstone",
+        "path" => "~/projects/flowstone",
         "language" => "elixir",
         "type" => "library",
         "status" => "active",

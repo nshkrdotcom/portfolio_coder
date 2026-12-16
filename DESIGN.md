@@ -1142,7 +1142,7 @@ config :portfolio_manager,
 
 # Portfolio Coder - Code Intelligence
 config :portfolio_coder,
-  portfolio_path: "~/p/g/n/portfolio",
+  portfolio_path: "~/portfolio",
 
   # Indexing
   index_patterns: ["**/*.ex", "**/*.exs", "**/*.py", "**/*.js", "**/*.ts"],

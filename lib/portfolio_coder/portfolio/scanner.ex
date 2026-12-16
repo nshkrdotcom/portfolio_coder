@@ -11,7 +11,7 @@ defmodule PortfolioCoder.Portfolio.Scanner do
       {:ok, repos} = Scanner.scan()
 
       # Scan specific directories
-      {:ok, repos} = Scanner.scan(directories: ["~/p/g/n", "~/p/g/North-Shore-AI"])
+      {:ok, repos} = Scanner.scan(directories: ["~/projects", "~/projects/team"])
 
   """
 

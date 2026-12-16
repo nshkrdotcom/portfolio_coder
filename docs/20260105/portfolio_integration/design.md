@@ -12,7 +12,7 @@ This document describes the integration of Portfolio Coder with the centralized 
 
 ### 1.1 Goals
 
-1. **Centralized Context** - Use `~/p/g/n/portfolio` as the single source of truth for all project metadata
+1. **Centralized Context** - Use `~/portfolio` as the single source of truth for all project metadata
 2. **Multi-Directory Support** - Scan and manage repos across multiple base directories
 3. **RAG Integration** - Index portfolio docs and code for semantic search and Q&A
 4. **Workflow Automation** - Port checking, doc generation, health checks
@@ -25,8 +25,8 @@ The system supports multiple base directories for repository discovery:
 ```yaml
 scan:
   directories:
-    - ~/p/g/n
-    - ~/p/g/North-Shore-AI
+    - ~/projects
+    - ~/projects/team
 ```
 
 ---
@@ -63,7 +63,7 @@ scan:
 ### 3.1 Portfolio Repository Structure
 
 ```
-~/p/g/n/portfolio/
+~/portfolio/
 ├── config.yml                    # Global configuration
 ├── registry.yml                  # Master repo list
 ├── relationships.yml             # Inter-repo relationships
@@ -86,8 +86,8 @@ portfolio:
 
 scan:
   directories:
-    - ~/p/g/n
-    - ~/p/g/North-Shore-AI
+    - ~/projects
+    - ~/projects/team
   exclude_patterns:
     - "**/node_modules/**"
     - "**/.git/**"
@@ -125,7 +125,7 @@ repos:
 ```yaml
 id: flowstone
 name: FlowStone
-path: ~/p/g/n/flowstone
+path: ~/projects/flowstone
 language: elixir
 type: library
 status: active
@@ -199,7 +199,7 @@ Manages portfolio configuration and paths.
 
 ```elixir
 defmodule PortfolioCoder.Portfolio.Config do
-  @default_portfolio_path "~/p/g/n/portfolio"
+  @default_portfolio_path "~/portfolio"
 
   @spec portfolio_path() :: String.t()
   @spec load() :: {:ok, map()} | {:error, term()}
@@ -380,7 +380,7 @@ Options:
 
 Examples:
   mix portfolio.scan
-  mix portfolio.scan ~/p/g/n ~/p/g/North-Shore-AI
+  mix portfolio.scan ~/projects ~/projects/team
   mix portfolio.scan --dry-run
 ```
 
@@ -590,7 +590,7 @@ end
 
 config :portfolio_coder,
   # Portfolio repository location
-  portfolio_path: System.get_env("PORTFOLIO_DIR", "~/p/g/n/portfolio"),
+  portfolio_path: System.get_env("PORTFOLIO_DIR", "~/portfolio"),
 
   # Auto-index portfolio on startup
   auto_index_portfolio: true,
@@ -608,7 +608,7 @@ config :portfolio_coder,
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `PORTFOLIO_DIR` | Portfolio repo location | `~/p/g/n/portfolio` |
+| `PORTFOLIO_DIR` | Portfolio repo location | `~/portfolio` |
 | `PORTFOLIO_AUTO_INDEX` | Auto-index on startup | `true` |
 
 ---

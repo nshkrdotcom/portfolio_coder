@@ -232,7 +232,7 @@ lib/mix/tasks/
 
 ### Configuration
 - Database connections disabled in dev.exs for YAML-only mode
-- Portfolio path: `~/p/g/n/portfolio`
+- Portfolio path: `~/portfolio`
 - Local path dependencies for all portfolio_* packages
 
 ## Next Steps

@@ -4,7 +4,7 @@ This directory contains working examples that operate on real data from your por
 
 ## Prerequisites
 
-1. Ensure you have a portfolio repository set up at `~/p/g/n/portfolio` (or set `PORTFOLIO_DIR`)
+1. Ensure you have a portfolio repository set up at `~/portfolio` (or set `PORTFOLIO_DIR`)
 2. The portfolio should have:
    - `config.yml` with scan directories configured
    - `registry.yml` for tracked repos
@@ -86,7 +86,7 @@ Run all numbered examples (01-19) with the helper script:
 
 ## Configuration
 
-Examples use the default portfolio path `~/p/g/n/portfolio`. Override with:
+Examples use the default portfolio path `~/portfolio`. Override with:
 
 ```bash
 PORTFOLIO_DIR=~/my/portfolio mix run examples/scan_repos.exs

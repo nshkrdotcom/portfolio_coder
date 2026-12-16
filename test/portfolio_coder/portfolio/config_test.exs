@@ -45,6 +45,7 @@ defmodule PortfolioCoder.Portfolio.ConfigTest do
       System.delete_env("PORTFOLIO_DIR")
       Application.delete_env(:portfolio_coder, :portfolio_path)
       default = Config.default_portfolio_path()
+      assert default == "~/portfolio"
       # Default is unexpanded, but portfolio_path() expands it
       assert Config.portfolio_path() == Config.expand_path(default)
     end

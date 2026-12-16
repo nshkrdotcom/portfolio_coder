@@ -11,15 +11,15 @@ defmodule PortfolioCoder.Portfolio.Config do
   Set the portfolio path in your application config:
 
       config :portfolio_coder,
-        portfolio_path: "~/p/g/n/portfolio"
+        portfolio_path: "~/portfolio"
 
   Or via environment variable:
 
-      export PORTFOLIO_DIR=~/p/g/n/portfolio
+      export PORTFOLIO_DIR=~/portfolio
 
   """
 
-  @default_portfolio_path "~/p/g/n/portfolio"
+  @default_portfolio_path "~/portfolio"
 
   @doc """
   Returns the default portfolio path.

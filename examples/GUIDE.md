@@ -50,7 +50,7 @@ All portfolio data is stored in YAML files within the portfolio directory:
 ### Directory Structure
 
 ```
-~/p/g/n/portfolio/
+~/portfolio/
 ├── config.yml          # Portfolio configuration
 ├── registry.yml        # Master list of tracked repositories
 ├── relationships.yml   # Inter-repository relationships
@@ -69,8 +69,8 @@ All portfolio data is stored in YAML files within the portfolio directory:
 ```yaml
 scan:
   directories:
-    - ~/p/g/n
-    - ~/p/g/North-Shore-AI
+    - ~/projects
+    - ~/projects/team
   exclude_patterns:
     - "**/node_modules/**"
     - "**/.git/**"
@@ -144,7 +144,7 @@ relationships:
 ```yaml
 id: flowstone
 name: FlowStone
-path: ~/p/g/n/flowstone
+path: ~/projects/flowstone
 language: elixir
 type: library
 status: active
@@ -193,7 +193,7 @@ Manages portfolio configuration and path resolution.
 **Configuration sources (priority order):**
 1. `PORTFOLIO_DIR` environment variable
 2. `config :portfolio_coder, portfolio_path: "..."` in config.exs
-3. Default: `~/p/g/n/portfolio`
+3. Default: `~/portfolio`
 
 ### Registry Module
 **Location:** `lib/portfolio_coder/portfolio/registry.ex`
@@ -285,9 +285,9 @@ Manages per-repository context files.
 
 **File paths:**
 ```elixir
-repo_dir_path(repo_id)     # ~/p/g/n/portfolio/repos/{repo_id}/
-context_file_path(repo_id) # ~/p/g/n/portfolio/repos/{repo_id}/context.yml
-notes_file_path(repo_id)   # ~/p/g/n/portfolio/repos/{repo_id}/notes.md
+repo_dir_path(repo_id)     # ~/portfolio/repos/{repo_id}/
+context_file_path(repo_id) # ~/portfolio/repos/{repo_id}/context.yml
+notes_file_path(repo_id)   # ~/portfolio/repos/{repo_id}/notes.md
 ```
 
 ### Relationships Module
@@ -463,7 +463,7 @@ mix run examples/show_portfolio_status.exs
 │     ├─→ Config.portfolio_path()                                        │
 │     │   └─→ System.get_env("PORTFOLIO_DIR") ||                         │
 │     │       Application.get_env(:portfolio_coder, :portfolio_path) ||  │
-│     │       "~/p/g/n/portfolio"                                        │
+│     │       "~/portfolio"                                        │
 │     │                                                                  │
 │     └─→ Config.exists?()                                               │
 │         └─→ File.dir?(path) and File.exists?(config.yml)               │
@@ -950,7 +950,7 @@ config :logger, level: :debug
 
 | Variable | Purpose | Default |
 |----------|---------|---------|
-| `PORTFOLIO_DIR` | Portfolio directory path | `~/p/g/n/portfolio` |
+| `PORTFOLIO_DIR` | Portfolio directory path | `~/portfolio` |
 
 ### Rate Limiting (portfolio_index)
 
@@ -970,7 +970,7 @@ All examples can be run with Mix:
 
 ```bash
 # From the portfolio_coder directory
-cd ~/p/g/n/portfolio_coder
+cd ~/portfolio_coder
 
 # Scan for new repositories
 mix run examples/scan_repos.exs
@@ -995,11 +995,11 @@ mix run examples/analyze_dependencies.exs
 
 ### "0 directories" in scan
 
-Ensure `~/p/g/n/portfolio/config.yml` has directories configured:
+Ensure `~/portfolio/config.yml` has directories configured:
 ```yaml
 scan:
   directories:
-    - ~/p/g/n
+    - ~/projects
     - ~/your/other/path
 ```
 
@@ -1017,14 +1017,14 @@ config :portfolio_manager,
 
 ### "not found" errors for registry
 
-Ensure `~/p/g/n/portfolio/registry.yml` exists:
+Ensure `~/portfolio/registry.yml` exists:
 ```yaml
 repos: []
 ```
 
 ### "not found" errors for relationships
 
-Ensure `~/p/g/n/portfolio/relationships.yml` exists:
+Ensure `~/portfolio/relationships.yml` exists:
 ```yaml
 relationships: []
 ```
